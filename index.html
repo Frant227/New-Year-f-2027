@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым Годом</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <input type="checkbox" id="svet" class="skryt">
+    <input type="checkbox" id="fon" class="skryt">
+    <input type="checkbox" id="sneg" class="skryt">
+
+    <div class="stranica">
+
+        <div class="shapka">
+            <div class="lamp blue"></div>
+            <div class="lamp gold"></div>
+            <div class="lamp blue"></div>
+            <div class="lamp gold"></div>
+            <div class="lamp blue"></div>
+            <div class="lamp gold"></div>
+            <div class="lamp blue"></div>
+            <div class="lamp gold"></div>
+        </div>
+
+        <div class="sneg">
+            <span class="s1">❄</span>
+            <span class="s2">❄</span>
+            <span class="s3">❄</span>
+            <span class="s4">❄</span>
+            <span class="s5">❄</span>
+            <span class="s6">❄</span>
+        </div>
+
+        <div class="osnova">
+
+            <h1>С Новым Годом!</h1>
+            <p class="podzag">До главной ночи года осталось:</p>
+
+            <div class="pult">
+                <label for="svet" class="knopka">Гирлянда</label>
+                <label for="fon" class="knopka">Фон</label>
+                <label for="sneg" class="knopka">Снег</label>
+            </div>
+
+            <div class="timer" id="timer"></div>
+
+            <h2>Нажми на подарок</h2>
+
+            <div class="podarki">
+
+                <label class="podarok">
+                    <input type="checkbox" class="skryt">
+                    <div class="korobka">
+                        <div class="ikonka">🎁</div>
+                        <div>Подарок 1</div>
+                    </div>
+                    <div class="otkrytka">Пусть исполнятся все мечты!</div>
+                </label>
+
+                <label class="podarok">
+                    <input type="checkbox" class="skryt">
+                    <div class="korobka">
+                        <div class="ikonka">🎁</div>
+                        <div>Подарок 2</div>
+                    </div>
+                    <div class="otkrytka">Здоровья и хорошего настроения!</div>
+                </label>
+
+                <label class="podarok">
+                    <input type="checkbox" class="skryt">
+                    <div class="korobka">
+                        <div class="ikonka">🎁</div>
+                        <div>Подарок 3</div>
+                    </div>
+                    <div class="otkrytka">Удачи в учёбе и верных друзей!</div>
+                </label>
+
+            </div>
+
+            <h2>Чек-лист дел</h2>
+
+            <div class="spisok">
+                <label class="punkt">
+                    <input type="checkbox" class="skryt">
+                    <span>Нарядить ёлку</span>
+                </label>
+                <label class="punkt">
+                    <input type="checkbox" class="skryt">
+                    <span>Купить мандарины</span>
+                </label>
+                <label class="punkt">
+                    <input type="checkbox" class="skryt">
+                    <span>Загадать желание</span>
+                </label>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        var target = new Date(new Date().getFullYear() + 1, 0, 1).getTime();
+        var timer = document.getElementById('timer');
+
+        function show() {
+            var now = new Date().getTime();
+            var diff = target - now;
+
+            if (diff <= 0) {
+                timer.innerHTML = 'С Новым Годом!';
+                return;
+            }
+
+            var d = Math.floor(diff / 86400000);
+            var h = Math.floor(diff / 3600000) % 24;
+            var m = Math.floor(diff / 60000) % 60;
+            var s = Math.floor(diff / 1000) % 60;
+
+            if (h < 10) h = '0' + h;
+            if (m < 10) m = '0' + m;
+            if (s < 10) s = '0' + s;
+
+            timer.innerHTML =
+                '<div class="cifra">' + d + '<small>дней</small></div>' +
+                '<div class="cifra">' + h + '<small>часов</small></div>' +
+                '<div class="cifra">' + m + '<small>минут</small></div>' +
+                '<div class="cifra">' + s + '<small>секунд</small></div>';
+        }
+
+        show();
+        setInterval(show, 1000);
+    </script>
+
+</body>
+
+</html>
